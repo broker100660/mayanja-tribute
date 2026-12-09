@@ -170,56 +170,12 @@ figure.ph figcaption{margin-top:.5rem;font-size:.85rem;color:var(--mist)}
 </main>
 <script>
 (function(){
-/* Candles */
 var n=0,row=document.getElementById('row'),out=document.getElementById('count');
 document.getElementById('light').addEventListener('click',function(){
 n++;
 if(row.children.length<24){var d=document.createElement('div');d.className='c';d.style.height=(32+Math.random()*16)+'px';row.appendChild(d);}
 out.textContent=n===1?'1 candle lit on this page':n+' candles lit on this page';
 });
-
-/* Condolence contribution */
-var API_URL='https://api.openbrokka.com/api/condolences';
-var MIN=1000,MAX=50000000;
-var form=document.getElementById('cf'),amt=document.getElementById('amount'),
-    btn=document.getElementById('cfb'),msg=document.getElementById('cfm'),
-    presets=form.querySelectorAll('[data-amt]');
-
-function say(t,isErr){msg.textContent=t;msg.className='status'+(isErr?' err':'');}
-function clean(v){return String(v||'').replace(/[^\d]/g,'');}
-function syncPresets(){
-  var v=clean(amt.value);
-  presets.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-amt')===v));});
-}
-presets.forEach(function(b){
-  b.addEventListener('click',function(){amt.value=b.getAttribute('data-amt');syncPresets();});
-});
-amt.addEventListener('input',syncPresets);
-
-form.addEventListener('submit',async function(e){
-  e.preventDefault();
-  var f=Object.fromEntries(new FormData(form));
-  if(f.website){return;} /* honeypot: bots fill this in */
-  var amount=parseInt(clean(f.amount),10);
-  if(!amount||amount<MIN||amount>MAX){say('Enter an amount between UGX 1,000 and UGX 50,000,000.',true);amt.focus();return;}
-  if(!String(f.phone||'').trim()&&!String(f.email||'').trim()){say('Enter a phone number or an email address so we can confirm your contribution.',true);return;}
-  btn.disabled=true;say('Connecting you to Pesapal…');
-  try{
-    var r=await fetch(API_URL,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({amount:amount,name:f.name,phone:f.phone,email:f.email,message:f.message})
-    });
-    var j=await r.json().catch(function(){return {};});
-    if(!r.ok||!j.redirect_url){throw new Error(j.error||'We could not start your contribution. Please try again.');}
-    window.location.href=j.redirect_url;
-  }catch(err){
-    say(err.message||'Something went wrong. Check your connection and try again.',true);
-    btn.disabled=false;
-  }
-});
-/* Restore the button if the visitor comes back from Pesapal with the back button */
-window.addEventListener('pageshow',function(ev){if(ev.persisted){btn.disabled=false;say('');}});
 })();
 </script>
 </body>
