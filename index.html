@@ -14,7 +14,7 @@
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--text);font:400 1.05rem/1.7 "Source Sans 3",system-ui,sans-serif}
-.hero{overflow:hidden;background:linear-gradient(#0c0e14,var(--night) 85%)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#0c0e14,var(--night) 85%)}
 .hero svg{display:block;width:100%;height:auto;max-height:78vh}
 .rain line{stroke:var(--mist);stroke-width:1;opacity:.35;animation:fall 1.4s linear infinite}
 @keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(520px)}}
@@ -23,40 +23,56 @@ body{margin:0;background:var(--night);color:var(--text);font:400 1.05rem/1.7 "So
 @media (prefers-reduced-motion:reduce){.rain line,.flame,.c::before{animation:none}html{scroll-behavior:auto}}
 main{max-width:40rem;margin:0 auto;padding:0 1.25rem 4rem}
 h1{font:600 clamp(2.3rem,8vw,3.6rem)/1.05 "Cormorant Garamond",Georgia,serif;margin:1.5rem 0 .4rem;text-align:center}
-h2{font:600 1.7rem "Cormorant Garamond",Georgia,serif;margin:2.5rem 0 .75rem}
-p{margin:0 0 1.25rem}
-a{color:var(--flame)}
 .dates{font:italic 500 1.4rem "Cormorant Garamond",Georgia,serif;color:var(--flame);text-align:center;margin:0 0 1.25rem}
-.lede{font-size:1.2rem}
+p{margin:0 0 1.25rem}
+h2{font:600 1.7rem "Cormorant Garamond",Georgia,serif;margin:2.5rem 0 .75rem}
 blockquote{margin:2rem 0;padding:.5rem 0 .5rem 1.1rem;border-left:2px solid var(--flame);font:italic 500 1.35rem/1.4 "Cormorant Garamond",Georgia,serif}
 blockquote small{display:block;margin-top:.4rem;font:400 .9rem "Source Sans 3",sans-serif;color:var(--mist)}
-button,.give{font:600 1rem "Source Sans 3",sans-serif;color:#1a1305;background:var(--flame);border:0;border-radius:999px;padding:.75rem 1.5rem;cursor:pointer;text-decoration:none;display:inline-block}
-button:focus-visible,a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
-.tl{list-style:none;margin:1rem 0 1.5rem;padding:0 0 0 1.1rem;border-left:2px solid var(--deep)}
-.tl li{margin:0 0 1rem;position:relative}
-.tl li::before{content:"";position:absolute;left:-1.55rem;top:.55rem;width:10px;height:10px;border-radius:50%;background:var(--flame)}
-.tl b{display:block;color:var(--flame)}
-.box{background:var(--deep);border-radius:14px;padding:1.1rem 1.25rem;margin:1.5rem 0}
-.box h3{margin:0 0 .5rem;font:600 1.3rem "Cormorant Garamond",Georgia,serif}
-.box ul{margin:0;padding-left:1.1rem}
-figure{margin:1.75rem 0}
-figure img{display:block;width:100%;height:auto;border-radius:10px}
-figcaption{margin-top:.5rem;font-size:.85rem;color:var(--mist)}
-.center{text-align:center;margin-bottom:2rem}
-.contrib{border:1px solid rgba(240,180,95,.35);text-align:center;margin-top:2.5rem}
-.contrib h2{margin-top:0}
-.fine{font-size:.88rem;color:var(--mist);margin:0}
 .candles{background:var(--deep);border-radius:14px;padding:1.5rem 1rem;text-align:center;margin-top:2.5rem}
-.candles h2{margin-top:0}
 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;min-height:3.4rem;margin:1rem 0}
 .c{width:14px;height:40px;background:#e9e1cf;border-radius:2px;position:relative}
 .c::before{content:"";position:absolute;left:50%;top:-14px;width:10px;height:16px;margin-left:-5px;background:var(--flame);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 14px 4px rgba(240,180,95,.55);animation:flick 1.3s ease-in-out infinite alternate}
+button,.give{font:600 1rem "Source Sans 3",sans-serif;color:#1a1305;background:var(--flame);border:0;border-radius:999px;padding:.75rem 1.5rem;cursor:pointer;text-decoration:none;display:inline-block}
+button:focus-visible,.give:focus-visible,a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+button[disabled]{opacity:.6;cursor:wait}
 .note{color:var(--mist);font-size:.9rem;margin-top:2.5rem}
+.lede{font-size:1.2rem;color:var(--text)}
+.tl{list-style:none;margin:1rem 0 1.5rem;padding:0 0 0 1.1rem;border-left:2px solid var(--deep)}
+.tl li{margin:0 0 1rem;position:relative}
+.tl li::before{content:"";position:absolute;left:-1.55rem;top:.55rem;width:10px;height:10px;border-radius:50%;background:var(--flame)}
+.tl b{display:block;color:var(--flame);font-weight:600}
+.box{background:var(--deep);border-radius:14px;padding:1.1rem 1.25rem;margin:1.5rem 0}
+.box h3{margin:0 0 .5rem;font:600 1.3rem "Cormorant Garamond",Georgia,serif}
+.box ul{margin:0;padding-left:1.1rem}
+a{color:var(--flame)}
+figure.ph{margin:1.75rem 0}
+figure.ph img{display:block;width:100%;height:auto;border-radius:10px}
+.slot{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;border:2px dashed var(--mist);border-radius:10px;color:var(--mist);text-align:center;padding:1rem}
+figure.ph figcaption{margin-top:.5rem;font-size:.85rem;color:var(--mist)}
+
+/* condolence contribution */
+.give-top{text-align:center;margin:0 0 2rem}
+.give-top .give{padding:.7rem 1.4rem}
+.contrib{border:1px solid rgba(240,180,95,.35)}
+.contrib h2{margin-top:0}
+.cf{display:grid;gap:.9rem;margin-top:1rem}
+.cf label{display:grid;gap:.3rem;font-size:.95rem;color:var(--mist)}
+.cf input,.cf textarea{width:100%;font:400 1rem "Source Sans 3",system-ui,sans-serif;color:var(--text);background:var(--night);border:1px solid #3a4054;border-radius:10px;padding:.7rem .85rem}
+.cf textarea{resize:vertical;min-height:4.5rem}
+.cf input:focus-visible,.cf textarea:focus-visible{outline:3px solid var(--flame);outline-offset:1px;border-color:var(--flame)}
+.amts{display:flex;flex-wrap:wrap;gap:.5rem;border:0;padding:0;margin:0}
+.amts legend{font-size:.95rem;color:var(--mist);padding:0;margin-bottom:.4rem}
+.amts button{background:transparent;color:var(--text);border:1px solid #3a4054;padding:.55rem 1rem;font-weight:400}
+.amts button[aria-pressed="true"]{background:var(--flame);color:#1a1305;border-color:var(--flame);font-weight:600}
+.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{min-height:1.4rem;margin:0;font-size:.95rem}
+.status.err{color:#ffb4a8}
+.fine{font-size:.88rem;color:var(--mist);margin:.75rem 0 0}
 </style>
 </head>
 <body>
 <header class="hero">
-<svg viewBox="0 0 800 520" role="img" aria-label="An empty stage with a microphone stand in a spotlight, rain falling and a candle burning beside it">
+<svg viewBox="0 0 800 520" role="img" aria-label="An empty stage with a single microphone stand in a spotlight, rain falling, and a candle burning beside it">
 <defs>
 <radialGradient id="beam" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#f0e6d0" stop-opacity=".5"/><stop offset="1" stop-color="#f0e6d0" stop-opacity="0"/></radialGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#f0b45f" stop-opacity=".55"/><stop offset="1" stop-color="#f0b45f" stop-opacity="0"/></radialGradient>
@@ -64,28 +80,30 @@ figcaption{margin-top:.5rem;font-size:.85rem;color:var(--mist)}
 <rect width="800" height="520" fill="#0c0e14"/>
 <polygon points="350,0 450,0 640,470 160,470" fill="url(#beam)"/>
 <ellipse cx="400" cy="470" rx="250" ry="26" fill="#2a2f3f"/>
-<rect y="470" width="800" height="50" fill="#161922"/>
+<rect x="0" y="470" width="800" height="50" fill="#161922"/>
 <g stroke="#8a93a8" stroke-width="4" stroke-linecap="round" fill="none">
-<path d="M400 455V225q0-30 22-34M400 455l-35 23M400 455l35 23M400 455v27"/>
+<line x1="400" y1="455" x2="400" y2="225"/>
+<line x1="400" y1="455" x2="365" y2="478"/><line x1="400" y1="455" x2="435" y2="478"/><line x1="400" y1="455" x2="400" y2="482"/>
+<path d="M400 225 q0 -30 22 -34"/>
 </g>
 <ellipse cx="430" cy="186" rx="13" ry="20" transform="rotate(-25 430 186)" fill="#b8c0d2"/>
 <g transform="translate(250,0)">
-<circle cy="410" r="70" fill="url(#glow)"/>
-<rect x="-9" y="420" width="18" height="50" rx="2" fill="#e9e1cf"/>
-<path class="flame" d="M0 392q-10 14 0 28q10-14 0-28z" fill="#f0b45f"/>
+<ellipse cx="0" cy="410" rx="70" ry="70" fill="url(#glow)"/>
+<rect x="-9" y="420" width="18" height="50" fill="#e9e1cf" rx="2"/>
+<g class="flame"><path d="M0 392 q-10 14 0 28 q10 -14 0 -28z" fill="#f0b45f"/></g>
 </g>
 <g class="rain">
-<line x1="60" x2="54" y2="30" style="animation-delay:-.2s"/><line x1="140" x2="134" y2="30" style="animation-delay:-.9s"/><line x1="230" x2="224" y2="30" style="animation-delay:-.5s"/><line x1="320" x2="314" y2="30" style="animation-delay:-1.2s"/><line x1="470" x2="464" y2="30" style="animation-delay:-.7s"/><line x1="560" x2="554" y2="30" style="animation-delay:-.1s"/><line x1="650" x2="644" y2="30" style="animation-delay:-1s"/><line x1="735" x2="729" y2="30" style="animation-delay:-.4s"/>
+<line x1="60" y1="0" x2="54" y2="30" style="animation-delay:-.2s"/><line x1="140" y1="0" x2="134" y2="30" style="animation-delay:-.9s"/><line x1="230" y1="0" x2="224" y2="30" style="animation-delay:-.5s"/><line x1="320" y1="0" x2="314" y2="30" style="animation-delay:-1.2s"/><line x1="470" y1="0" x2="464" y2="30" style="animation-delay:-.7s"/><line x1="560" y1="0" x2="554" y2="30" style="animation-delay:-.1s"/><line x1="650" y1="0" x2="644" y2="30" style="animation-delay:-1s"/><line x1="735" y1="0" x2="729" y2="30" style="animation-delay:-.4s"/><line x1="100" y1="0" x2="94" y2="30" style="animation-delay:-1.3s"/><line x1="520" y1="0" x2="514" y2="30" style="animation-delay:-.3s"/>
 </g>
 </svg>
 </header>
-
 <main>
 <h1>Dr. Jose Chameleone</h1>
 <p class="dates">Joseph Mayanja · 30 April 1979 – 1 December 2026</p>
-<p class="center"><a class="give" href="#condolences">Send a condolence contribution</a></p>
+<p class="give-top"><a class="give" href="#condolences">Send a condolence contribution</a></p>
 
-<figure><img src="assets/chameleone-portrait.jpg" alt="Portrait of Dr. Jose Chameleone"><figcaption>Dr. Jose Chameleone (Joseph Mayanja), 1979–2026.</figcaption></figure>
+<!-- MAIN IMAGE: replace the whole <div class="slot">...</div> with <img src="YOUR-IMAGE-URL" alt="Dr. Jose Chameleone"> -->
+<figure class="ph"><img src="assets/chameleone-portrait.jpg" alt="Portrait of Dr. Jose Chameleone"><figcaption>Dr. Jose Chameleone (Joseph Mayanja), 1979–2026.</figcaption></figure>
 <p class="lede">Dr. Jose Chameleone, one of East Africa’s most celebrated musicians, died on the night of Tuesday, 1 December 2026, at St. Francis Hospital Nsambya in Kampala. He was 47, and he died three days before the biggest concert of his comeback.</p>
 
 <h2>The last evening</h2>
@@ -98,20 +116,22 @@ figcaption{margin-top:.5rem;font-size:.85rem;color:var(--mist)}
 <blockquote>“Kitalo nnyo, nnyo, nyini ddala.” <small>It is truly, deeply tragic. Bobi Wine, announcing the news</small></blockquote>
 
 <div class="box">
-<h3>What the first reports did not say</h3>
+<h3>What is not yet known</h3>
 <ul>
-<li>The cause of death. Neither the hospital nor the family had given one. Talk of a heart problem on social media was unconfirmed.</li>
-<li>Burial plans. The family had not yet announced any.</li>
-<li>What would happen to the 4 December concert.</li>
+<li>The cause of death. Neither the hospital nor the family had given one when the first reports came out. Talk of a heart problem has spread on social media but has not been confirmed, so it should not be treated as fact.</li>
+<li>Burial plans. The family had not announced any.</li>
+<li>Whether the 4 December concert at Lugogo Cricket Oval will go ahead, be postponed or be turned into a tribute.</li>
 </ul>
 </div>
 
-<figure><img src="assets/chameleone-lugogo-concert.jpg" alt="Dr. Jose Chameleone at a Lugogo concert" loading="lazy"><figcaption>On stage at the Lugogo Cricket Oval.</figcaption></figure>
+<!-- IMAGE 2: replace the <div class="slot"> with your <img> -->
+<figure class="ph"><img src="assets/chameleone-lugogo-concert.jpg" alt="Dr. Jose Chameleone at a Lugogo concert" loading="lazy"><figcaption>On stage at the Lugogo Cricket Oval.</figcaption></figure>
 <h2>The concert that came too late</h2>
 <p><em>Jose Chameleone Unlimited Reloaded</em>, billed as “The Final Chapter”, was set for Friday, 4 December at the Lugogo Cricket Oval to mark 25 years on stage. It was also meant to celebrate his recovery after months in hospital earlier this year. Vision Group’s Bukedde family was a sponsor. On 24 November he visited Parliament to invite MPs, and Deputy Speaker Thomas Tayebwa called him a national brand and said he was glad to see him so much better.</p>
 <p>It would have been his return to a place he knows well. In February 2023 he filled the same venue for a concert that had first been postponed because of heavy rain.</p>
 
-<figure><img src="assets/chameleone-performing.jpg" alt="Dr. Jose Chameleone performing" loading="lazy"><figcaption>Performing live.</figcaption></figure>
+<!-- IMAGE 3: replace the <div class="slot"> with your <img> -->
+<figure class="ph"><img src="assets/chameleone-performing.jpg" alt="Dr. Jose Chameleone performing" loading="lazy"><figcaption>Performing live.</figcaption></figure>
 <h2>A career of twenty-five years</h2>
 <p>Joseph Mayanja began as a DJ in 1996 and moved into singing in 2000. He became one of the defining voices of Ugandan pop, mixing Afrobeat, reggae, dancehall and Congolese rumba, and singing in several languages. His songs reached well beyond Uganda. Tayebwa told him that a fan in Antigua and Barbuda had learned Luganda just to follow his lyrics, and that his music had given hope to people in dark moments.</p>
 <p>He was also a public figure whose rivalries and friendships shaped an era. His long rivalry with Bobi Wine, now the opposition leader, was part of Ugandan pop history, and they were friends as well as rivals.</p>
@@ -123,46 +143,110 @@ figcaption{margin-top:.5rem;font-size:.85rem;color:var(--mist)}
 <p>In the past two years he spoke openly about his health. He said he had almost died during a health scare and that he had quit drinking and smoking. He spent months in hospital earlier in 2026. His friends and the public were pleased to see him recover, which is why this news came as such a shock.</p>
 
 <h2>His music lives on</h2>
-<p>A catalogue built over 25 years, his label Leone Island Records, his team and the younger artists who grew up on his songs now carry what he built. As Tayebwa told him in November, he was bigger than he realised.</p>
+<p>A catalogue built over 25 years, his label Leone Island Records, his team and the younger artists who grew up on his songs now carry what he built. As Tayebwa said of him last week, he was bigger than he realised.</p>
 
 <h2>Tributes</h2>
-<p>Minister for Local Government Balaam Barugahara called him a national treasure and wrote that Uganda had lost a legend. Tributes from fellow artists, politicians and fans have poured in from Uganda, Kenya, Tanzania and further afield. Dr. Jose, rest in peace.</p>
+<p>Minister for Local Government Balaam Barugahara called him a national treasure and wrote that Uganda had lost a legend. Tributes from fellow artists, politicians and fans have been pouring in from Uganda, Kenya, Tanzania and further afield. Dr. Jose, rest in peace.</p>
 
 <section class="box contrib" id="condolences" aria-labelledby="cth">
 <h2 id="cth">Send a condolence contribution</h2>
-<p>If you would like to support the Mayanja family, you can send a contribution. It is collected by K&amp;RJ Ventures SMC Ltd on the family’s behalf, and payments are processed by Pesapal (mobile money and cards).</p>
-<!-- Replace YOUR-PAGE-NAME with your real Pesapal page -->
-<p><a class="give" href="https://store.pesapal.com/YOUR-PAGE-NAME">Contribute via Pesapal</a></p>
-<p class="fine">You will enter your amount and phone number on Pesapal’s page. All contributions go to the family.</p>
-<!-- Optional: <p class="fine">Family contact: name, phone</p> -->
+<p>If you would like to support the Mayanja family at this time, you can send a contribution here. It is collected by K&amp;RJ Ventures SMC Ltd on the family’s behalf, and payments are processed securely by Pesapal (mobile money and cards).</p>
+<form class="cf" id="cf" novalidate>
+<fieldset class="amts">
+<legend>Choose an amount (UGX)</legend>
+<button type="button" data-amt="10000" aria-pressed="false">10,000</button>
+<button type="button" data-amt="15000" aria-pressed="false">15,000</button>
+<button type="button" data-amt="20000" aria-pressed="false">20,000</button>
+<button type="button" data-amt="50000" aria-pressed="false">50,000</button>
+<button type="button" data-amt="100000" aria-pressed="false">100,000</button>
+</fieldset>
+<label>Or custom amount (UGX)
+<input name="amount" id="amount" inputmode="numeric" autocomplete="off" placeholder="e.g. 25000" required>
+</label>
+<label>Your name (optional)
+<input name="name" autocomplete="name" maxlength="120">
+</label>
+<label>Phone number
+<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07XXXXXXXX" maxlength="30">
+</label>
+<label>Email (needed if you give no phone number)
+<input name="email" type="email" autocomplete="email" maxlength="160">
+</label>
+<label>Message to the family (optional)
+<textarea name="message" maxlength="500" placeholder="Share a few words of comfort"></textarea>
+</label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" id="cfb">Contribute via Pesapal</button>
+<p class="status" id="cfm" role="status" aria-live="polite"></p>
+</form>
+<p class="fine">Minimum UGX 1,000. You will be taken to Pesapal’s secure page to finish paying. We keep your details only to record and confirm your contribution, and we do not publish your name or message without your consent.</p>
+<p class="fine">Family contact: [name, phone]</p>
 </section>
 
 <section class="candles" aria-labelledby="ct">
-<h2 id="ct">Light a candle</h2>
-<p>Tap to light one in his memory.</p>
+<h2 id="ct" style="margin-top:0">Light a candle</h2>
+<p style="color:var(--mist);margin-bottom:0">Tap to light one in his memory.</p>
 <div class="row" id="row" aria-live="polite"></div>
 <button id="light" type="button">Light a candle</button>
-<p id="count" class="fine"></p>
+<p id="count" style="margin:1rem 0 0;color:var(--mist);font-size:.9rem"></p>
 </section>
 
 <h2>Sources</h2>
-<p><a href="https://observer.ug/news/jose-chameleone-dies-at-47/">The Observer</a>, <a href="https://kahawatungu.com/ugandan-music-icon-jose-chameleone-dies-at-47/">Kahawatungu</a>, <a href="https://eyeradio.org/ugandan-legendary-musician-jose-chameleone-dies-at-47/">Eye Radio</a>, <a href="https://www.kfm.co.ug/uganda-loses-music-legend-jose-chameleone/">93.3 KFM</a> and <a href="https://www.standardmedia.co.ke/standard-entertainment/article/2001563492/ugandas-jose-chameleone-is-dead">The Standard</a>.</p>
+<p style="font-size:.95rem">all contibution will be tied to the family <a href="https://observer.ug/news/jose-chameleone-dies-at-47/">The Observer</a>, <a href="https://kahawatungu.com/ugandan-music-icon-jose-chameleone-dies-at-47/">Kahawatungu</a>, <a href="https://eyeradio.org/ugandan-legendary-musician-jose-chameleone-dies-at-47/">Eye Radio</a>, <a href="https://www.kfm.co.ug/uganda-loses-music-legend-jose-chameleone/">93.3 KFM</a> and <a href="https://www.standardmedia.co.ke/standard-entertainment/article/2001563492/ugandas-jose-chameleone-is-dead">The Standard</a>.</p>
 <p class="note">Details may change as the family and hospital release statements.</p>
 </main>
-
 <script>
 (function(){
+/* Candles */
 var n=0,row=document.getElementById('row'),out=document.getElementById('count');
 document.getElementById('light').addEventListener('click',function(){
-  n++;
-  if(row.children.length<24){
-    var d=document.createElement('div');
-    d.className='c';
-    d.style.height=(32+Math.random()*16)+'px';
-    row.appendChild(d);
-  }
-  out.textContent=n===1?'1 candle lit on this page':n+' candles lit on this page';
+n++;
+if(row.children.length<24){var d=document.createElement('div');d.className='c';d.style.height=(32+Math.random()*16)+'px';row.appendChild(d);}
+out.textContent=n===1?'1 candle lit on this page':n+' candles lit on this page';
 });
+
+/* Condolence contribution */
+var API_URL='https://api.openbrokka.com/api/condolences';
+var MIN=1000,MAX=50000000;
+var form=document.getElementById('cf'),amt=document.getElementById('amount'),
+    btn=document.getElementById('cfb'),msg=document.getElementById('cfm'),
+    presets=form.querySelectorAll('[data-amt]');
+
+function say(t,isErr){msg.textContent=t;msg.className='status'+(isErr?' err':'');}
+function clean(v){return String(v||'').replace(/[^\d]/g,'');}
+function syncPresets(){
+  var v=clean(amt.value);
+  presets.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-amt')===v));});
+}
+presets.forEach(function(b){
+  b.addEventListener('click',function(){amt.value=b.getAttribute('data-amt');syncPresets();});
+});
+amt.addEventListener('input',syncPresets);
+
+form.addEventListener('submit',async function(e){
+  e.preventDefault();
+  var f=Object.fromEntries(new FormData(form));
+  if(f.website){return;} /* honeypot: bots fill this in */
+  var amount=parseInt(clean(f.amount),10);
+  if(!amount||amount<MIN||amount>MAX){say('Enter an amount between UGX 1,000 and UGX 50,000,000.',true);amt.focus();return;}
+  if(!String(f.phone||'').trim()&&!String(f.email||'').trim()){say('Enter a phone number or an email address so we can confirm your contribution.',true);return;}
+  btn.disabled=true;say('Connecting you to Pesapal…');
+  try{
+    var r=await fetch(API_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({amount:amount,name:f.name,phone:f.phone,email:f.email,message:f.message})
+    });
+    var j=await r.json().catch(function(){return {};});
+    if(!r.ok||!j.redirect_url){throw new Error(j.error||'We could not start your contribution. Please try again.');}
+    window.location.href=j.redirect_url;
+  }catch(err){
+    say(err.message||'Something went wrong. Check your connection and try again.',true);
+    btn.disabled=false;
+  }
+});
+/* Restore the button if the visitor comes back from Pesapal with the back button */
+window.addEventListener('pageshow',function(ev){if(ev.persisted){btn.disabled=false;say('');}});
 })();
 </script>
 </body>
